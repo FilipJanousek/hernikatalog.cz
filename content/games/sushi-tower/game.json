@@ -1,0 +1,11 @@
+{
+  "title": "Sushi Tower",
+  "description": "Pouštěj roztomilá sushi z houpajících se hůlek a postav za 30 sekund co nejvyšší věž. Přesné dopady přidávají čas navíc!",
+  "cover": "./cover.webp",
+  "playUrl": "https://www.zahrajsi.online/game-sushi-tower.php",
+  "author": { "name": "Saburo", "url": "https://www.zahrajsi.online/" },
+  "tags": ["arkáda"],
+  "languages": ["cs", "en"],
+  "mobile": true,
+  "addedAt": "2026-12-13"
+}

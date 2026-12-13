@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import GameCard from '../components/GameCard.astro';
+
+const games = (await getCollection('games')).sort(
+  (a, b) => b.data.addedAt.localeCompare(a.data.addedAt) || a.data.title.localeCompare(b.data.title, 'cs'),
+);
+---
+<Base title="Herní katalog • Online hry do prohlížeče" description="Katalog online her do prohlížeče s odkazy na hru, autora a zdrojový kód.">
+  <h1>Online hry do prohlížeče</h1>
+  <p class="intro">
+    Vyber si hru a hraj přímo v prohlížeči, bez instalace. U každé hry najdeš krátký popis, žánr, jazyk
+    a informaci, jestli funguje na mobilu. Odkazy tě zavedou na samotnou hru, a pokud je autor uvedl,
+    i na jeho web a zdrojový kód.
+  </p>
+  <input id="search" type="search" placeholder="Hledat podle názvu, autora nebo žánru" aria-label="Hledat hru" />
+  <div class="grid">{games.map((game) => <GameCard game={game} />)}</div>
+  <p id="empty" role="status" hidden>Nic jsme nenašli.</p>
+</Base>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#search')!;
+  const empty = document.querySelector<HTMLElement>('#empty')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('.card')];
+  // Ignore diacritics so "zavodni" finds "závodní"
+  const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+
+  function filter() {
+    const query = fold(search.value.trim());
+    for (const card of cards) card.hidden = !fold(card.dataset.search!).includes(query);
+    empty.hidden = cards.some((card) => !card.hidden);
+  }
+  search.addEventListener('input', filter);
+  filter(); // the browser may restore the typed text after going back
+</script>

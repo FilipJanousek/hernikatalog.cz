@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  game: CollectionEntry<'games'>;
+}
+const { id, data } = Astro.props.game;
+const searchText = [data.title, data.author.name, ...data.tags].join(' ').toLowerCase();
+---
+<a class="card" href={`/hry/${id}/`} data-search={searchText}>
+  <Image src={data.cover} alt="" width={640} height={400} fit="cover" />
+  <div>
+    <h2>{data.title}</h2>
+    <p>{data.author.name} · {data.tags.join(', ')}</p>
+  </div>
+</a>

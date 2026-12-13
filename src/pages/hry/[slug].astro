@@ -1,0 +1,35 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({ params: { slug: game.id }, props: { game } }));
+}
+
+const { data } = Astro.props.game;
+const share = await getImage({ src: data.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const languageNames = { cs: 'čeština', sk: 'slovenština', en: 'angličtina' };
+---
+<Base title={`${data.title} • Herní katalog`} description={data.description} image={share.src}>
+  <article class="detail">
+    <Image src={data.cover} alt={`Ukázka ze hry ${data.title}`} width={1200} height={750} fit="cover" loading="eager" />
+    <div>
+      <h1>{data.title}</h1>
+      <p>{data.description}</p>
+      <dl>
+        <dt>Autor</dt><dd>{data.author.name}</dd>
+        <dt>Žánr</dt><dd>{data.tags.join(', ')}</dd>
+        <dt>Jazyk</dt><dd>{data.languages.map((l) => languageNames[l]).join(', ')}</dd>
+        <dt>Mobil</dt><dd>{data.mobile ? 'ano' : 'ne'}</dd>
+      </dl>
+      <nav class="links" aria-label="Odkazy ke hře">
+        <a class="primary" href={data.playUrl}>Hrát</a>
+        {data.author.url && <a href={data.author.url}>Web autora</a>}
+        {data.repoUrl && <a href={data.repoUrl}>Zdrojový kód</a>}
+      </nav>
+    </div>
+  </article>
+  <p><a href="/">← Všechny hry</a></p>
+</Base>
