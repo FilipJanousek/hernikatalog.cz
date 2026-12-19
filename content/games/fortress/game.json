@@ -1,0 +1,12 @@
+{
+  "title": "Fortress",
+  "description": "Vyber si malou, střední nebo velkou pevnost v jedné z pěti fantasy říší a rozstřílej ji katapultem. Rozbíjej sklo, lámej trámy a shazuj skřetí věže za co nejméně zlata.",
+  "cover": "./cover.webp",
+  "playUrl": "https://protocodus.cz/fun/fortress/",
+  "author": { "name": "Protocodus", "url": "https://protocodus.cz/" },
+  "repoUrl": "https://github.com/voho/protocodus.github.io/tree/main/fun/fortress",
+  "tags": ["arkáda", "logická"],
+  "languages": ["en"],
+  "mobile": true,
+  "addedAt": "2026-12-16"
+}
